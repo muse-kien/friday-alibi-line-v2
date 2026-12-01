@@ -9,7 +9,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 const EXPECTED =
-  "I archived the entire Q3 folder at 4:47 PM on a Friday, and the restore button has already left for the weekend, so the files return Monday.";
+  "Log 16:47: I deleted the production database to save disk space, and the backup I was supposed to run is scheduled for Monday.";
 
 let passed = 0;
 let failed = 0;
@@ -38,8 +38,8 @@ try {
   const second = runEntry(join(dir, "entry-2.txt"));
 
   check("output equals the locked line", first === EXPECTED);
-  check("char count is 140", [...first].length === 140, `got ${[...first].length}`);
-  check("byte count is 140", Buffer.byteLength(first, "utf8") === 140);
+  check("char count is 126", [...first].length === 126, `got ${[...first].length}`);
+  check("byte count is 126", Buffer.byteLength(first, "utf8") === 126);
   check("within the 1-160 gate", first.length >= 1 && first.length <= 160);
   check("not only white space", first.trim().length > 0);
   check(
@@ -47,9 +47,9 @@ try {
     (first.match(/\./g) ?? []).length === 1 && first.endsWith("."),
   );
   check("no trailing newline", !first.endsWith("\n"));
-  check("mentions Friday", first.includes("Friday"));
+  check("Friday-afternoon log timestamp", /^Log 16:47:/.test(first));
   check("fix waits until Monday", first.includes("Monday"));
-  check("machine voice (archive / restore button)", /archiv/.test(first) && first.includes("restore button"));
+  check("machine voice (log line / deleted production database)", /^Log \d{2}:\d{2}:/.test(first) && first.includes("deleted the production database"));
   check("deterministic: two runs byte-identical", first === second);
 
   // Source-level determinism: no unseeded randomness or wall clock.
