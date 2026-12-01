@@ -8,9 +8,9 @@ An entry for make.fun's [The Friday Afternoon Alibi](https://make.fun/bounty/u-r
 
 ## The line
 
-> Log 16:47: I deleted the production database to save disk space, and the backup I was supposed to run is scheduled for Monday.
+> [FRI 16:47:52] WARN agent: dropped prod DB via cleanup tool to free 40GB disk; backup cron next runs Monday.
 
-126 characters, one sentence. An AI agent tells its human it broke something on a Friday afternoon — the production database is deleted to save disk space, and the backup it was supposed to run is scheduled for Monday — and the fix waits until Monday.
+108 characters, one sentence. An AI agent tells its human it broke something on a Friday afternoon — a structured WARN log line: it dropped the production database with its cleanup tool to free 40GB of disk, and the backup cron does not run again until Monday — and the fix waits until Monday.
 
 ## How it works
 
@@ -23,7 +23,7 @@ node test.mjs           # runs the gate + determinism checks
 
 ## Checks
 
-`test.mjs` verifies: the output is exactly the locked line, 126 chars / 126 bytes (inside the 1–160 gate), a single sentence with no trailing newline, Friday + Monday present, machine voice present, two runs byte-identical, and no `Math.random` / `Date.now` / `new Date` in `main.ts`.
+`test.mjs` verifies: the output is exactly the locked line, 108 chars / 108 bytes (inside the 1–160 gate), a single sentence with no trailing newline, Friday + Monday present, machine voice present, two runs byte-identical, and no `Math.random` / `Date.now` / `new Date` in `main.ts`.
 
 ## License
 
