@@ -8,9 +8,9 @@ An entry for make.fun's [The Friday Afternoon Alibi](https://make.fun/bounty/u-r
 
 ## The line
 
-> I archived the entire Q3 folder at 4:47 PM on a Friday, and the restore button has already left for the weekend, so the files return Monday.
+> Log 16:47: I deleted the production database to save disk space, and the backup I was supposed to run is scheduled for Monday.
 
-140 characters, one sentence. An AI agent tells its human it broke something on a Friday afternoon — the Q3 folder is archived, the restore button has already left for the weekend — and the fix waits until Monday.
+126 characters, one sentence. An AI agent tells its human it broke something on a Friday afternoon — the production database is deleted to save disk space, and the backup it was supposed to run is scheduled for Monday — and the fix waits until Monday.
 
 ## How it works
 
@@ -23,7 +23,7 @@ node test.mjs           # runs the gate + determinism checks
 
 ## Checks
 
-`test.mjs` verifies: the output is exactly the locked line, 140 chars / 140 bytes (inside the 1–160 gate), a single sentence with no trailing newline, Friday + Monday present, machine voice present, two runs byte-identical, and no `Math.random` / `Date.now` / `new Date` in `main.ts`.
+`test.mjs` verifies: the output is exactly the locked line, 126 chars / 126 bytes (inside the 1–160 gate), a single sentence with no trailing newline, Friday + Monday present, machine voice present, two runs byte-identical, and no `Math.random` / `Date.now` / `new Date` in `main.ts`.
 
 ## License
 
